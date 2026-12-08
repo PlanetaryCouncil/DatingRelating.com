@@ -182,7 +182,8 @@
     "added": "2026-10-26",
     "note": "Explore the comments section",
     "more_posts": [
-      "https://www.instagram.com/reel/De6mciSgdjI/"
+      "https://www.instagram.com/reel/De6mciSgdjI/",
+      "https://www.instagram.com/reel/Dggn9ato8pE/"
     ]
   },
   {
@@ -468,7 +469,10 @@
     "instagram": "jil_sandy",
     "post_url": "https://www.instagram.com/reel/DfBmRwJCBBS/",
     "note": "Explore the comments section",
-    "added": "2026-11-12"
+    "added": "2026-11-12",
+    "more_posts": [
+      "https://www.instagram.com/reel/DgMo38IB_xo/"
+    ]
   },
   {
     "id": "blairtoney",
@@ -714,5 +718,29 @@
     "instagram": "marksy.92",
     "post_url": "https://www.instagram.com/reel/Df_R49LA9gu/",
     "added": "2026-12-06"
+  },
+  {
+    "id": "zoeatstudioseven",
+    "instagram": "zoeatstudioseven",
+    "post_url": "https://www.instagram.com/reel/DgkBRmKs6Fn/",
+    "added": "2026-12-08"
+  },
+  {
+    "id": "imreyi",
+    "instagram": "imreyi",
+    "post_url": "https://www.instagram.com/reel/DgiHTw3zbN-/",
+    "added": "2026-12-08"
+  },
+  {
+    "id": "its-amyjames",
+    "instagram": "its.amyjames",
+    "post_url": "https://www.instagram.com/reel/DgY3FGuh2Go/",
+    "added": "2026-12-08"
+  },
+  {
+    "id": "kaylaxjones",
+    "instagram": "kaylaxjones",
+    "post_url": "https://www.instagram.com/reel/DgpsjCpRkhM/",
+    "added": "2026-12-08"
   }
 ]
