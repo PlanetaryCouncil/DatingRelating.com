@@ -118,6 +118,7 @@ def page(p):
         <a href="/" aria-current="page">Dating</a>
         <a href="/relating/">Relating</a>
         <a href="/frameworks/">Frameworks</a>
+        <a href="/research/">Research</a>
         <a href="/humour/">Humour</a>
         <a href="/co-founder-co-lover/">Co-founder &amp; Co-lover</a>
         <a href="/about/">About</a>
