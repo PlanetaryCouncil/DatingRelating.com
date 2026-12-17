@@ -259,7 +259,8 @@
     "added": "2026-10-28",
     "more_posts": [
       "https://www.instagram.com/reel/Dezhdu1itdh/",
-      "https://www.instagram.com/reel/DdPcriMgeu9/"
+      "https://www.instagram.com/reel/DdPcriMgeu9/",
+      "https://www.instagram.com/reel/DgIfxq1mZ4m/"
     ]
   },
   {
@@ -761,5 +762,64 @@
     "region": "England",
     "country": "United Kingdom",
     "added": "2026-12-11"
+  },
+  {
+    "id": "_hairbyjillian",
+    "instagram": "_hairbyjillian",
+    "post_url": "https://www.instagram.com/reel/Dgx1T_mSxoU/",
+    "added": "2026-12-17",
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "id": "your_photographer-asta",
+    "instagram": "your_photographer.asta",
+    "post_url": "https://www.instagram.com/reel/Dg0uWY-IZ9I/",
+    "added": "2026-12-17",
+    "city": "Tenerife",
+    "region": "Canary Islands",
+    "country": "Spain"
+  },
+  {
+    "id": "coachedbygregs",
+    "instagram": "coachedbygregs",
+    "post_url": "https://www.instagram.com/reel/DecXTykKgIF/",
+    "added": "2026-12-17",
+    "note": "Explore the comments section"
+  },
+  {
+    "id": "ms_katie_baby",
+    "instagram": "ms_katie_baby",
+    "post_url": "https://www.instagram.com/reel/DeaBBIzJ1gM/",
+    "added": "2026-12-17",
+    "note": "Explore the comments section"
+  },
+  {
+    "id": "dg3di5etcjk",
+    "post_url": "https://www.instagram.com/reel/Dg3Di5Etcjk/",
+    "city": "Mumbai",
+    "region": "Maharashtra",
+    "country": "India",
+    "age_restricted": true,
+    "added": "2026-12-17"
+  },
+  {
+    "id": "chelsea-schillizzi",
+    "instagram": "chelsea.schillizzi",
+    "post_url": "https://www.instagram.com/reel/Dg-TDysRVIJ/",
+    "added": "2026-12-17",
+    "city": "Denver",
+    "region": "Colorado",
+    "country": "United States"
+  },
+  {
+    "id": "dieyamyam",
+    "instagram": "dieyamyam",
+    "post_url": "https://www.instagram.com/reel/Dg8C-9Yty0h/",
+    "added": "2026-12-17",
+    "city": "Hildesheim",
+    "region": "Lower Saxony",
+    "country": "Germany"
   }
 ]
