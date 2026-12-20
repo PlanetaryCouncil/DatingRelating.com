@@ -156,7 +156,10 @@
     "city": "New York",
     "region": "New York",
     "country": "United States",
-    "added": "2026-10-25"
+    "added": "2026-10-25",
+    "more_posts": [
+      "https://www.instagram.com/reel/DhJE56gvHzx/"
+    ]
   },
   {
     "id": "hccpsy-daisy",
@@ -724,7 +727,10 @@
     "id": "zoeatstudioseven",
     "instagram": "zoeatstudioseven",
     "post_url": "https://www.instagram.com/reel/DgkBRmKs6Fn/",
-    "added": "2026-12-08"
+    "added": "2026-12-08",
+    "more_posts": [
+      "https://www.instagram.com/reel/DhC6G_2tIWs/"
+    ]
   },
   {
     "id": "imreyi",
@@ -821,5 +827,23 @@
     "city": "Hildesheim",
     "region": "Lower Saxony",
     "country": "Germany"
+  },
+  {
+    "id": "alizee-maillet",
+    "instagram": "alizee.maillet",
+    "post_url": "https://www.instagram.com/reel/DhBtYbtBeIa/",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "amelieseidenberg",
+    "instagram": "amelieseidenberg",
+    "post_url": "https://www.instagram.com/reel/DgiQji4qNJL/",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "myrthe_rootedlifestyle",
+    "instagram": "myrthe_rootedlifestyle",
+    "post_url": "https://www.instagram.com/reel/DhIHvc_BxTa/",
+    "added": "2026-12-20"
   }
 ]
