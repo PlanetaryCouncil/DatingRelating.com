@@ -164,7 +164,78 @@ def page(p):
 """
 
 
+SHARE_SECTIONS = ["humour", "research", "frameworks", "relating"]
+LB_RE = re.compile(r'<a href="(/media/[^"]+)" data-lb="([a-z0-9-]+)" data-title="([^"]*)">\s*<img[^>]*?alt="([^"]*)"', re.S)
+
+
+def share_page(section, slug, src, title, alt, og):
+    t, a = html.unescape(title), html.unescape(alt)
+    desc = a if len(a) <= 200 else a[:197].rsplit(" ", 1)[0] + "…"
+    e = html.escape
+    target = f"/{section}/#{slug}"
+    return f"""<!DOCTYPE html>
+{MARKER}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(t)} · DatingRelating.com</title>
+  <meta name="description" content="{e(desc)}">
+  <link rel="canonical" href="https://datingrelating.com/{section}/{slug}/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DatingRelating.com">
+  <meta property="og:title" content="{e(t)}">
+  <meta property="og:description" content="{e(desc)}">
+  <meta property="og:image" content="https://datingrelating.com{og}">
+  <meta property="og:url" content="https://datingrelating.com/{section}/{slug}/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://datingrelating.com{og}">
+  <script>location.replace({json.dumps(target)});</script>
+  <style>body{{margin:0;background:#111;color:#eee;font:16px/1.5 system-ui,sans-serif;text-align:center}}img{{max-width:100%;max-height:85vh}}a{{color:#ff8fa3}}</style>
+</head>
+<body>
+  <p><a href="{target}">{e(t)} on DatingRelating.com →</a></p>
+  <img src="{src}" alt="{e(a)}">
+</body>
+</html>
+"""
+
+
+def build_shares():
+    """For every <a data-lb> image in the section pages, write /<section>/<slug>/ (preview card + redirect)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    for section in SHARE_SECTIONS:
+        src_page = ROOT / section / "index.html"
+        found = {m.group(2): m.groups() for m in LB_RE.finditer(src_page.read_text())}
+        for d in (ROOT / section).iterdir():
+            f = d / "index.html"
+            if d.is_dir() and d.name not in found and f.exists() and MARKER in f.read_text():
+                shutil.rmtree(d)
+                print(f"removed  {section}/{d.name}/")
+        for slug, (src, _, title, alt) in found.items():
+            out = ROOT / section / slug / "index.html"
+            if out.exists() and MARKER not in out.read_text():
+                raise SystemExit(f"{section}/{slug}/ is a hand-made page; pick another data-lb slug")
+            og = src
+            if Image:  # JPG preview, 1200px max: every chat app and social site reads it
+                jpg = ROOT / "media" / "og" / f"{slug}.jpg"
+                srcf = ROOT / src.lstrip("/")
+                if not jpg.exists() or jpg.stat().st_mtime < srcf.stat().st_mtime:
+                    jpg.parent.mkdir(exist_ok=True)
+                    im = Image.open(srcf).convert("RGB")
+                    im.thumbnail((1200, 1200))
+                    im.save(jpg, "JPEG", quality=80, optimize=True, progressive=True)
+                og = f"/media/og/{slug}.jpg"
+            out.parent.mkdir(exist_ok=True)
+            out.write_text(share_page(section, slug, src, title, alt, og))
+            print(f"wrote    {section}/{slug}/")
+
+
 def main():
+    build_shares()
     profiles = json.loads((ROOT / "profiles.json").read_text())
     wanted = {slug_of(p): p for p in profiles if p.get("bio")}
 
