@@ -31,7 +31,7 @@ The owner sends a post link (Instagram, Threads or X) and usually a location. Ad
 Optional fields:
 - `"hidden": true`: not in the public list; reachable only via `/#id`, shown first with an orange "Not publicly visible / Waiting for approval" notice
 - `"pinned": true`: always first (the owner, `marsitatheultra`)
-- `"featured": true`: near the top, right after pinned (when the owner says "near the top")
+- `"featured": true`: the owner's **favourites**: near the top, right after pinned, and in the "Favourites" category (`/#favourites`). Use when the owner says "favourite", "best" or "near the top".
 - `"relocation": true` shows "Relocation friendly"; `"passports": 3` shows "3× passport"
 - `"age_restricted": true`: Instagram won't embed these; tile shows an 18+ "Open on Instagram" panel
 - `"no_embed": true`: the author turned embedding off (embed page says "link may be broken" but the post opens fine; username is on the post page itself); same panel without the 18+ label
@@ -48,7 +48,8 @@ Notes:
 
 ## Homepage behaviour
 - Order: `/#id` target first, then pinned, then featured, then a per-visitor stable random order (seed in localStorage).
-- Embeds are iframes (no embed.js/widgets.js). First 6 load immediately, the rest ~3 screens ahead; heights come from postMessage.
+- Shows 12 tiles, then a "Show more" button (12 at a time). Same for categories.
+- Embeds are iframes (no embed.js/widgets.js). First 6 load immediately, the rest ~3 screens ahead; heights come from postMessage. Embeds ~6 screens away are unloaded (height kept) and reload on the way back, so phones don't run out of memory.
 - Each tile has a link icon (top right) that copies the `/#id` share link.
 
 ## Publishing

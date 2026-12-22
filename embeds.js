@@ -78,7 +78,7 @@ function embedFrame(postUrl, opts = {}) {
   // X sometimes never sends its size on the first load; reload the frame once if so.
   let retried = false;
   f.addEventListener("load", () => {
-    if (!f.getAttribute("src")) return; // ignore the initial about:blank load
+    if (!f.dataset.live) return; // ignore about:blank loads (initial, or after unloading)
     setTimeout(() => {
       if (!frame.classList.contains("ready") && !retried) { retried = true; f.src = f.src; }
     }, 5000);
@@ -90,14 +90,33 @@ function embedFrame(postUrl, opts = {}) {
 
 // Preloading: tiles near the top load immediately; the rest start loading about three
 // screens before they scroll into view, so they are ready by the time you get there.
+// Embeds that scroll far away (about 6 screens) are unloaded to keep memory flat on phones:
+// the frame keeps its measured height so nothing jumps, and it reloads when you come back.
 function startFrame(f) {
-  if (!f.getAttribute("src") && f.dataset.src) f.src = f.dataset.src;
+  if (f.dataset.live || !f.dataset.src) return;
+  f.dataset.live = "1";
+  f.src = f.dataset.src;
+  if (unloader) unloader.observe(f);
 }
-const preloader = "IntersectionObserver" in window
+const hasIO = "IntersectionObserver" in window;
+const preloader = hasIO
   ? new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { startFrame(e.target); preloader.unobserve(e.target); }
     }, { rootMargin: "300% 0px" })
   : { observe: startFrame, unobserve() {} };
+const unloader = hasIO
+  ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const f = e.target;
+        if (e.isIntersecting || !f.dataset.live || !f.isConnected) continue;
+        if (f.style.height) f.style.minHeight = f.style.height;
+        delete f.dataset.live;
+        f.src = "about:blank";
+        unloader.unobserve(f);
+        preloader.observe(f);
+      }
+    }, { rootMargin: "600% 0px" })
+  : null;
 
 // Turn static <div data-post-url="..."> placeholders into live embeds (used on people pages).
 function upgradeEmbeds(root = document) {

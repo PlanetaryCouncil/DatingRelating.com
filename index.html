@@ -102,6 +102,10 @@
       font-weight: 600; font-size: 14px; text-decoration: none;
     }
     .filters a[aria-current] { background: var(--accent); color: #fff; }
+    .more { display: flex; justify-content: center; margin: 8px 0 40px; }
+    .more[hidden] { display: none; }
+    .more button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+    .more p { color: var(--muted); font-size: 14px; margin: 10px 0 0; text-align: center; }
     .ecard .posts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
     .ecard .posts button {
       padding: 6px 12px; border: 0; border-radius: 999px; background: var(--chip); color: var(--text);
@@ -145,6 +149,7 @@
     <div class="people-heading"><h2 class="section-title">Possibly single. Somewhere in the world.</h2><p>Real people, real posts. Start with curiosity.</p></div>
     <div class="filters" id="filters" hidden></div>
     <main class="grid" id="grid"></main>
+    <div class="more" id="more" hidden><div><button type="button" id="more-btn">Show more</button><p id="more-note"></p></div></div>
 
     <section class="connection-values" aria-label="What you can explore">
       <a href="#grid"><span class="value-number" aria-hidden="true">01</span><div><h2>Find a spark.</h2><p>Real posts, personalities and places. Follow your curiosity.</p></div><span aria-hidden="true">↗</span></a>
@@ -309,8 +314,24 @@
       return c;
     }
 
+    // Show the first PAGE tiles (pinned, then favourites, then the visitor's random order),
+    // then a "Show more" button. Fewer choices at once, and far less for a phone to load.
+    const PAGE = 12;
+    let shown = [], shownCount = 0;
+    function more() {
+      const next = shown.slice(shownCount, shownCount + PAGE);
+      $("grid").append(...next.map((p, i) => card(p, shownCount + i)));
+      shownCount += next.length;
+      const left = shown.length - shownCount;
+      $("more").hidden = left <= 0;
+      $("more-btn").textContent = `Show ${Math.min(PAGE, left)} more`;
+      $("more-note").textContent = `${shownCount} of ${shown.length} shown`;
+    }
+    $("more-btn").addEventListener("click", more);
     function render(list) {
-      $("grid").replaceChildren(...list.map((p, i) => card(p, i)));
+      shown = list; shownCount = 0;
+      $("grid").replaceChildren();
+      more();
       $("grid").classList.toggle("has-embeds", list.some((p) => source(p.post_url)));
       $("empty").hidden = list.length > 0;
     }
@@ -325,6 +346,7 @@
         // Categories, each with its own share link: #comments (comment sections worth reading,
         // "note") and #regulars (people who post more than once, "more_posts").
         const CATEGORIES = [
+          { hash: "favourites", label: "Favourites", test: (p) => p.featured },
           { hash: "comments", label: "Explore the comments", test: (p) => p.note },
           { hash: "regulars", label: "Regulars", test: (p) => p.more_posts?.length },
         ];
