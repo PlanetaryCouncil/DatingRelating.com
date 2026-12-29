@@ -192,6 +192,9 @@ button.btn.ghost { border: 1px solid var(--line); }
 .auction-label { font-size: 12px; font-weight: 600; background: var(--chip); padding: 6px 12px; display: inline-block; border-radius: 99px; }
 .auction-status a { color: var(--text); display: inline-block; margin-top: 14px; padding: 6px 0; text-underline-offset: 4px; }
 .people-heading { margin-bottom: 24px; }
+.home-about { max-width: 640px; margin: 8px 0 48px; }
+.home-about p { color: var(--muted); }
+.home-about .connection-mission { color: var(--text); }
 .people-heading .section-title { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
 .people-heading p { color: var(--muted); margin: 0; }
 .founder-note { max-width: 720px; margin: 0 auto 40px; padding: 20px 24px; }
@@ -201,7 +204,9 @@ button.btn.ghost { border: 1px solid var(--line); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 760px) {
   .dating-home nav { padding: 14px 0 8px; }
-  .connection-hero { padding: 22px 0 26px; }
+  .connection-hero { padding: 14px 0 18px; }
+  .connection-hero h1 { white-space: nowrap; font-size: min(10.2vw, 52px) !important; }
+  .connection-hero .lede { margin-top: 8px !important; }
   .connection-hero .eyebrow { font-size: 10px; line-height: 1.6; margin-bottom: 12px; max-width: 290px; }
   .connection-hero h1 { font-size: clamp(42px, 10.5vw, 64px); }
   .connection-hero .lede { font-size: 15px; margin-top: 16px; }

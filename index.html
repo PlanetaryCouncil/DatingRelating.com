@@ -102,6 +102,11 @@
       font-weight: 600; font-size: 14px; text-decoration: none;
     }
     .filters a[aria-current] { background: var(--accent); color: #fff; }
+    @media (max-width: 760px) {
+      .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 0 16px; }
+      .filters::-webkit-scrollbar { display: none; }
+      .filters a { white-space: nowrap; flex: none; }
+    }
     .more { display: flex; justify-content: center; margin: 8px 0 40px; }
     .more[hidden] { display: none; }
     .more button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
@@ -141,15 +146,18 @@
 
     <header class="connection-hero">
       <h1>Global peace starts <em>within.</em></h1>
-      <p class="lede">We catalog public Instagram posts from people who are openly single and looking for a date. And we help you date better: coaching, feedback, strategy, perspective.</p>
-      <p class="connection-mission">No one would go to war if they were in love. ❤️</p>
-      <div class="connection-actions"><a class="btn" href="#grid">Explore the people ↓</a><a class="connection-secondary" href="#founding">Coaching &amp; feedback</a><a class="connection-secondary" href="mailto:datingrelatingdotcom@gmail.com">Contact us</a><a class="connection-secondary" href="https://t.me/planetarycouncil" target="_blank" rel="noopener">Planetary Council on Telegram</a></div>
+      <p class="lede">Openly single people, from public posts.</p>
     </header>
 
-    <div class="people-heading"><h2 class="section-title">Possibly single. Somewhere in the world.</h2><p>Real people, real posts. Start with curiosity.</p></div>
     <div class="filters" id="filters" hidden></div>
     <main class="grid" id="grid"></main>
     <div class="more" id="more" hidden><div><button type="button" id="more-btn">Show more</button><p id="more-note"></p></div></div>
+
+    <section class="home-about">
+      <p class="connection-mission">No one would go to war if they were in <span style="white-space:nowrap">love. ❤️</span></p>
+      <p>We catalog public posts from people who are openly single and looking for a date. And we help you date better: coaching, feedback, strategy, perspective.</p>
+      <div class="connection-actions"><a class="btn" href="#founding">Coaching &amp; feedback</a><a class="connection-secondary" href="mailto:datingrelatingdotcom@gmail.com">Contact us</a><a class="connection-secondary" href="https://t.me/planetarycouncil" target="_blank" rel="noopener">Planetary Council on Telegram</a></div>
+    </section>
 
     <section class="connection-values" aria-label="What you can explore">
       <a href="#grid"><span class="value-number" aria-hidden="true">01</span><div><h2>Find a spark.</h2><p>Real posts, personalities and places. Follow your curiosity.</p></div><span aria-hidden="true">↗</span></a>
